@@ -45,8 +45,6 @@ One editor for actors, items and map tiles, in any shape and color.
 
 ![Showcase](media/showcase.png)
 
-![Map markers, items and actors](media/uses.png)
-
 ## Where to find it
 
 Sheet ⋮ menu · right-click in the sidebar · Token Configuration · Tiles → New icon tile.

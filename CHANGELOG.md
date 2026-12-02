@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Backgrounds: a map pin, a circle drawn to a point at the bottom. Corner radius rounds that point; inset, opacity, outline and "fit icon" work as on the other shapes.
 - Token Configuration: the "⋮" entry now puts the new image into the form, like a file picked by hand, and it is saved with the window, instead of being written to the token at once. The prototype token window has the entry too.
@@ -13,6 +13,8 @@
 - Style presets: save the current style, or any part of it, to a library of JSON files in the module's persistent storage, shared between worlds. A color can be saved as "the faction color".
 - A strip under the preview keeps the last six styles for one-click use, including the settings a style replaced and the style of each saved icon. Hover shows what a style holds and what a partial load leaves out.
 - Style library: search, load whole or in part, rename, delete. Foundry cannot delete files, so a deleted style is hidden and its file stays in `storage/presets`.
+- Contrast hint: says the icon *may* be hard to read, since the check can be wrong.
+- A shorter README with pictures of every feature.
 
 ## 0.2.0
 
