@@ -48,7 +48,6 @@ One editor for actors, items and map tiles, in any shape and color.
 ## Where to find it
 
 Sheet ⋮ menu · right-click in the sidebar · Token Configuration · Tiles → New icon tile.
-Nothing is replaced: clicking a portrait still does what it always did.
 
 ## Hotkeys
 
