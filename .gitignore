@@ -13,3 +13,6 @@ storage/presets/*
 !storage/presets/removed/
 storage/presets/removed/*
 !storage/presets/removed/.gitkeep
+
+# Rendered logo videos are large (hundreds of MB); rebuild them with tools/logo/render-video.mjs
+media/logo/video/

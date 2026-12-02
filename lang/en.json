@@ -119,7 +119,7 @@
         "Tile": "Tile"
       },
       "Hints": {
-        "LowContrast": "The icon is hard to read on the background ({ratio}:1).",
+        "LowContrast": "The icon may be hard to read on the background ({ratio}:1).",
         "IconColor": "Icon color:",
         "BackgroundColor": "Background color:",
         "Use": "Use {color} ({ratio}:1)"

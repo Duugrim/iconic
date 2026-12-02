@@ -119,7 +119,7 @@
         "Tile": "Тайл"
       },
       "Hints": {
-        "LowContrast": "Иконку плохо видно на фоне ({ratio}:1).",
+        "LowContrast": "Иконку может быть плохо видно на фоне ({ratio}:1).",
         "IconColor": "Цвет иконки:",
         "BackgroundColor": "Цвет фона:",
         "Use": "Взять {color} ({ratio}:1)"
