@@ -37,7 +37,9 @@ jobs:
           TAG: ${{ inputs.tag }}
           DRY_RUN: ${{ inputs.dry-run }}
         run: |
+          TOKEN="$(printf '%s' "$TOKEN" | tr -d '[:space:]')"   # a pasted token often brings a newline along
           if [ -z "$TOKEN" ]; then echo "The secret FOUNDRY_RELEASE_TOKEN is not set"; exit 1; fi
+          case "$TOKEN" in fvttp_*) ;; *) echo "The secret does not look like a release token (it should start with fvttp_)";; esac
           BASE="https://github.com/${GITHUB_REPOSITORY}/releases"
           # the manifest must point at this release's own module.json, not at "latest"
           BODY="$(jq --arg tag "$TAG" --arg base "$BASE" --argjson dry "$DRY_RUN" '{
