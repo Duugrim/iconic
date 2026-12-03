@@ -51,3 +51,11 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" module.json iconic.zip \
             --title "Iconic ${GITHUB_REF_NAME#v}" --generate-notes
+
+  # list the new version on foundryvtt.com, so Foundry's installer offers the update
+  foundry:
+    needs: release
+    uses: ./.github/workflows/foundry-publish.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets: inherit

@@ -1,0 +1,58 @@
+name: Publish to Foundry
+
+# Registers a GitHub release on foundryvtt.com through the Package Release API, so the module updates in Foundry's
+# own installer. Runs after each release (called from release.yml), or by hand for a tag that is already released.
+# Needs the package's release token in the repository secret FOUNDRY_RELEASE_TOKEN.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      dry-run:
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v0.3.0
+        type: string
+        required: true
+      dry-run:
+        description: Only validate, save nothing
+        type: boolean
+        default: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Send the release to foundryvtt.com
+        env:
+          TOKEN: ${{ secrets.FOUNDRY_RELEASE_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          DRY_RUN: ${{ inputs.dry-run }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "The secret FOUNDRY_RELEASE_TOKEN is not set"; exit 1; fi
+          BASE="https://github.com/${GITHUB_REPOSITORY}/releases"
+          # the manifest must point at this release's own module.json, not at "latest"
+          BODY="$(jq --arg tag "$TAG" --arg base "$BASE" --argjson dry "$DRY_RUN" '{
+            id: .id,
+            "dry-run": $dry,
+            release: {
+              version: .version,
+              manifest: "\($base)/download/\($tag)/module.json",
+              notes: "\($base)/tag/\($tag)",
+              compatibility: (.compatibility | { minimum, verified } + (if .maximum then { maximum } else {} end))
+            }
+          }' module.json)"
+          echo "$BODY"
+          if [ "v$(jq -r .version module.json)" != "$TAG" ]; then echo "module.json at $TAG is not version ${TAG#v}"; exit 1; fi
+          STATUS="$(curl -sS -o response.json -w '%{http_code}' -X POST https://foundryvtt.com/_api/packages/release_version/ \
+            -H "Content-Type: application/json" -H "Authorization: $TOKEN" --data "$BODY")"
+          cat response.json; echo
+          [ "$STATUS" = "200" ] || { echo "foundryvtt.com answered HTTP $STATUS"; exit 1; }
